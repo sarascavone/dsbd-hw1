@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package portfolio.v1;
+
+service PortfolioService {
+  rpc ApplyOrder (ApplyOrderRequest) returns (ApplyOrderReply);
+}
+
+message ApplyOrderRequest {
+  int32 user_id = 1;
+  string symbol = 2;
+  string side = 3;      // "BUY" o "SELL"
+  int32 quantity = 4;
+  double price = 5;
+}
+
+message ApplyOrderReply {
+  bool accepted = 1;
+  string reason = 2;        // es. "insufficient cash", "insufficient shares", "portfolio not found"
+  double cash_balance = 3;  // saldo aggiornato (se disponibile)
+}
