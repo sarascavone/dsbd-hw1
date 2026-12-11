@@ -18,26 +18,3 @@ Applicazione a microservizi in Python/FastAPI con PostgreSQL e Docker Compose pe
    docker compose up --build -d
    ```
 2. Verifica che i servizi rispondano su `/docs` (e `grpcui` su `http://localhost:8085`).
-
-## Prova rapida con `curl`
-
-```bash
-# 1. Crea utente
-curl -X POST http://localhost:8001/users \
-  -H "Content-Type: application/json" \
-  -d '{"email": "alice@example.com"}'
-
-# 2. Apri portafoglio (usa l'id utente restituito)
-curl -X POST http://localhost:8003/portfolios \
-  -H "Content-Type: application/json" \
-  -d '{"user_id": 1}'
-
-# 3. Sincronizza storico e controlla riepilogo simbolo
-curl -X POST "http://localhost:8002/market-data/AAPL/sync?days=30"
-curl http://localhost:8002/market-data/AAPL/summary
-
-# 4. Invia ordine
-curl -X POST http://localhost:8004/orders \
-  -H "Content-Type: application/json" \
-  -d '{"user_id": 1, "symbol": "AAPL", "side": "BUY", "quantity": 1}'
-```
